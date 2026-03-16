@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 import { PostContext } from "../context/PostContext";
-import Cards from "./components/Cards"
+import Cards from "./Cards"
 import Pagination from "./Pagination";
 
 const CardList = () => {
