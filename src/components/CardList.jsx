@@ -1,6 +1,6 @@
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import { PostContext } from "../context/PostContext";
-import Cards from "./Cards"
+import Cards from "./Cards";
 import Pagination from "./Pagination";
 
 const CardList = () => {
@@ -16,17 +16,17 @@ const CardList = () => {
   const currentCards = posts.slice(start, end);
 
   if (loading) {
-    return <h2>Loading...</h2>;
+    return (
+      <h2 className="text-center text-2xl font-semibold text-slate-700">
+        Loading...
+      </h2>
+    );
   }
 
   return (
-    <div>
-      <div style={{
-        display: "grid",
-        gridTemplateColumns:"repeat(3,1fr)",
-        gap:"20px"
-      }}>
-        {currentCards.map(post => (
+    <section className="mx-auto max-w-6xl">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {currentCards.map((post) => (
           <Cards key={post.id} post={post} />
         ))}
       </div>
@@ -37,7 +37,7 @@ const CardList = () => {
         total={posts.length}
         perPage={cardsPerPage}
       />
-    </div>
+    </section>
   );
 };
 

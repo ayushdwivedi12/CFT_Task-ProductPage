@@ -1,19 +1,12 @@
-import "./App.css";
 import CardList from "./components/CardList";
 import { PostProvider } from "./context/PostContext";
 
 function App() {
   return (
     <PostProvider>
-      <div
-        style={{
-          padding: "40px",
-          background: "#f2f6ff",
-          minHeight: "100vh",
-        }}
-      >
+      <main className="min-h-screen bg-slate-100 px-4 py-10 sm:px-8 lg:px-12">
         <CardList />
-      </div>
+      </main>
     </PostProvider>
   );
 }
